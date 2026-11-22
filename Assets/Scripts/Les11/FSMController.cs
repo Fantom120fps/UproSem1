@@ -5,19 +5,16 @@ using UnityEngine;
 public class FSMController : MonoBehaviour
 {
     [SerializeField]
-    private Stste _idle;
+    private State _idle;
     [SerializeField]
-    private Stste _move;
-    [SerializeField]
-    private Stste _run;
+    private State _move;
 
-    ILeveStateMachine _levelStateMachine = new ILeveStateMachine();
+    LevelStateMachine _levelStateMachine = new LevelStateMachine();
 
     public void Init()
     {
         _levelStateMachine.AddState(_idle);
         _levelStateMachine.AddState(_move);
-        _levelStateMachine.AddState(_run);
 
         _levelStateMachine.SetState(_idle);
     }
@@ -28,14 +25,13 @@ public class FSMController : MonoBehaviour
     }
     private void FixedUpdate()
     {
-        _levelStateMachine.Fixed();
+        _levelStateMachine.FixedUpdate();
     }
 
     public enum CharacterState
     {
         Idle,
         Move,
-        Run
     }
 
     public void SwitchState(CharacterState state)
@@ -47,9 +43,6 @@ public class FSMController : MonoBehaviour
                 break;
             case CharacterState.Move:
                 _levelStateMachine.SetState(_move);
-                break;
-            case CharacterState.Run:
-                _levelStateMachine.SetState(_run);
                 break;
         }
     }

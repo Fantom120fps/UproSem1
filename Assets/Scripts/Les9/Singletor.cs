@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class Singleton<T> : MonoBehaviour where T : MonoBehaviour
+/*public class Singleton<T> : MonoBehaviour where T : MonoBehaviour
 {
     public static bool isApplicationQuitting;
     private static T _instance;
@@ -38,4 +38,4 @@ public class Singleton<T> : MonoBehaviour where T : MonoBehaviour
     {
         isApplicationQuitting = true;
     }
-}
+}*/

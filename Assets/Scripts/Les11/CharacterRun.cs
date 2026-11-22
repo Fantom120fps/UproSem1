@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CharacterRun : Stste
+public class CharacterRun : State
 {
     [SerializeField]
     private float _speedWalkIn = 28;

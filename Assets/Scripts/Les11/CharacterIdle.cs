@@ -2,10 +2,10 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CharacterIdle : Stste
+public class CharacterIdle : State
 {
     [SerializeField]
-    private string nameV = "Vertical";
+    protected string nameV = "Vertical";
 
     public override void Do()
     {

@@ -8,7 +8,7 @@ public class FindCharacter : MonoBehaviour
 
     public void Init()
     {
-        character= FindObjectOfType<Player>().gameObject;
+        character = FindObjectOfType<Player>().gameObject;
     }
 
     private void Update()

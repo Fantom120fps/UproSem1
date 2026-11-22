@@ -2,19 +2,19 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class CharacterMove : Stste
+public class CharacterMove : State
 {
     [SerializeField]
-    private float _speedWalkIn = 10;
+    protected float _speedWalkIn = 10;
 
     [SerializeField]
-    private string nameV = "Vertical";
+    protected string nameV = "Vertical";
 
     public override void Do()
     {
         if (Input.GetKeyDown(KeyCode.LeftShift))
         {
-            GetComponentInParent<FSMController>().SwitchState(FSMController.CharacterState.Run);
+            GetComponentInParent<FSMController>().SwitchState(FSMController.CharacterState.Move);
         }
 
         float move = Input.GetAxis(nameV) * _speedWalkIn * Time.deltaTime;

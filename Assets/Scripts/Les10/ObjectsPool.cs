@@ -4,11 +4,14 @@ using UnityEngine;
 
 public class ObjectsPool : Singleton<ObjectsPool>
 {
-    private Dictionary<string, Stack<GameObject>> objects = new Dictionary<string, Stack<GameObject>>();
+    private Dictionary<string, Stack<GameObject>> objects = 
+        new Dictionary<string, Stack<GameObject>>();
 
     public void AddObjects<T>(T prefab, int count) where T : MonoBehaviour
     {
-        if (!objects.ContainsKey(prefab.GetType().ToString())) objects.Add(prefab.GetType().ToString(), new Stack<GameObject>());
+        if (!objects.ContainsKey(prefab.GetType().ToString()))
+            objects.Add(prefab.GetType().ToString(), new Stack<GameObject>());
+
         for (int i = 0; i < count; i++)
         {
             GameObject obj = Instantiate(prefab).gameObject;
@@ -17,12 +20,12 @@ public class ObjectsPool : Singleton<ObjectsPool>
         }
     }
 
-    public GameObject GetObject<T>(T prefab) where T : MonoBehaviour 
+    public GameObject GetObject<T>(T prefab) where T : MonoBehaviour
     {
         if (objects.ContainsKey(prefab.GetType().ToString()))
         {
             Stack<GameObject> stack = objects[prefab.GetType().ToString()];
-            
+
             if (stack.Count > 0)
             {
                 GameObject obj = stack.Pop();
@@ -30,7 +33,6 @@ public class ObjectsPool : Singleton<ObjectsPool>
 
                 return obj;
             }
-
             else
             {
                 GameObject newObj = Instantiate(prefab).gameObject;
@@ -51,7 +53,8 @@ public class ObjectsPool : Singleton<ObjectsPool>
     {
         obj.gameObject.SetActive(false);
 
-        if (!objects.ContainsKey(obj.GetType().ToString())) objects.Add(obj.GetType().ToString(), new Stack<GameObject>());
+        if (!objects.ContainsKey(obj.GetType().ToString()))
+            objects.Add(obj.GetType().ToString(), new Stack<GameObject>());
 
         objects[obj.GetType().ToString()].Push(obj.gameObject);
     }

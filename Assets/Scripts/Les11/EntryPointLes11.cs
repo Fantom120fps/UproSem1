@@ -7,5 +7,6 @@ public class EntryPointLes11 : MonoBehaviour
     private void Awake()
     {
         FindObjectOfType<FSMController>()?.Init();
+        FindObjectOfType<FSMControllerLes12>()?.Init();
     }
 }
