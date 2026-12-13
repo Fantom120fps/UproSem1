@@ -4,15 +4,11 @@ using UnityEngine;
 
 public class Shower : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
-    {
-        
-    }
+    [SerializeField] private GameObject prefabShower;
+    [SerializeField] private Vector3 positionShowerhead;
 
-    // Update is called once per frame
-    void Update()
+    public void ClickButton()
     {
-        
+        Instantiate(prefabShower, positionShowerhead, Quaternion.identity);
     }
 }
