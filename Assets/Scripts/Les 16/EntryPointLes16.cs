@@ -2,7 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class EntryPoitLes16 : MonoBehaviour
+public class EntryPointLes16 : MonoBehaviour
 {
     [SerializeField]
     private GameObject character;

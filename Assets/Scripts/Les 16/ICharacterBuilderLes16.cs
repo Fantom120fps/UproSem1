@@ -1,8 +1,6 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
-public class ICharacterBuilderLes16 : MonoBehaviour
+public interface ICharacterBuilderLes16
 {
     ICharacterBuilderLes16 SetPrefabs(GameObject prefabs);
     ICharacterBuilderLes16 SetHat(GameObject hat);

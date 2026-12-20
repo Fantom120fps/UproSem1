@@ -1,9 +1,11 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class BuilderCharacterLes16 : MonoBehaviour
+public class BuilderCharacterLes16 : ICharacterBuilderLes16
 {
+
     GameObject prefabCharacter;
     GameObject prefabHat;
     GameObject prefabBag;
@@ -13,16 +15,24 @@ public class BuilderCharacterLes16 : MonoBehaviour
     {
         GameObject character = GameObject.Instantiate(prefabCharacter);
 
-        Transform pointHat = character.GetComponentInChildren<PointHat>().transform();
-        GameObject hat = GameObject.Instantiate(prefabHat, pointHat.position, prefabHat.transform.rotation, pointHat);
+        Transform pointHat = character.GetComponentInChildren<PointHat>().transform;
+        GameObject hat = GameObject.Instantiate(prefabHat, pointHat.position, Quaternion.identity, pointHat);
 
-        Transform pointBag = character.GetComponentInChildren<PointBag>().transform();
-        GameObject bag = GameObject.Instantiate(prefabBag, pointBag.position, prefabBag.transform.rotation, pointBag);
+        Transform pointBag = character.GetComponentInChildren<PointBag>().transform;
+        GameObject bag = GameObject.Instantiate(prefabBag, pointBag.position, prefabBag.transform.rotation,
+            pointBag);
 
         ChangeColor(hat);
         ChangeColor(bag);
 
         return character;
+    }
+
+    private void ChangeColor(GameObject obj)
+    {
+        Material mat = obj.GetComponent<Renderer>().material;
+        mat.color = colorHatAndBag;
+        obj.GetComponent<Renderer>().material = mat;
     }
 
     public ICharacterBuilderLes16 Reset()
@@ -58,3 +68,6 @@ public class BuilderCharacterLes16 : MonoBehaviour
         return this;
     }
 }
+
+
+
